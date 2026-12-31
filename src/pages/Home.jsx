@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import { contact, projects } from '../data/content'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useLanguage } from '../i18n/useLanguage'
 
 export default function Home() {
   const { language, t } = useLanguage()
+  usePageTitle(t.homeTitle)
 
   return (
-    <main id="contenido">
+    <main id="contenido" tabIndex={-1}>
       <section className="hero wrap">
         <p className="kicker">{t.heroKicker}</p>
         <h1>{t.heroTitle}</h1>
@@ -66,6 +68,7 @@ export default function Home() {
                 </ul>
                 <Link className="text-link" to={`/proyectos/${project.slug}`}>
                   {t.viewProject}
+                  <span className="visually-hidden">: {project.title}</span>
                 </Link>
               </article>
             )
@@ -83,14 +86,16 @@ export default function Home() {
           </li>
           <li>
             <span>{t.linkedinLabel}</span>
-            <a href={contact.linkedin} target="_blank" rel="noreferrer">
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
               linkedin.com/in/rafael-barberi-informatica
+              <span className="visually-hidden"> ({t.opensNewTab})</span>
             </a>
           </li>
           <li>
             <span>{t.githubLabel}</span>
-            <a href={contact.github} target="_blank" rel="noreferrer">
+            <a href={contact.github} target="_blank" rel="noopener noreferrer">
               github.com/RafaelBarberiS
+              <span className="visually-hidden"> ({t.opensNewTab})</span>
             </a>
           </li>
         </ul>
