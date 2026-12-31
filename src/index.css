@@ -9,7 +9,7 @@
   --shadow: 0 10px 30px rgba(28, 33, 24, 0.06);
   --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
-  --header-offset: 7.5rem;
+  --header-offset: 4.5rem;
   --bottom-nav-offset: 0px;
 }
 
@@ -254,7 +254,6 @@ h3 {
 
 .section {
   padding: 28px 0 12px;
-  scroll-margin-top: var(--header-offset);
 }
 
 .plain-list,
