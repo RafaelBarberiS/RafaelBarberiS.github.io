@@ -1,0 +1,103 @@
+import { Link } from 'react-router-dom'
+import { contact, projects } from '../data/content'
+import { useLanguage } from '../i18n/useLanguage'
+
+export default function Home() {
+  const { language, t } = useLanguage()
+
+  return (
+    <main id="contenido">
+      <section className="hero wrap">
+        <p className="kicker">{t.heroKicker}</p>
+        <h1>{t.heroTitle}</h1>
+        <p className="lead">{t.heroLead}</p>
+        <div className="hero-actions">
+          <a className="btn" href="#proyectos">
+            {t.heroCtaProjects}
+          </a>
+          <a className="btn btn-ghost" href="#contacto">
+            {t.heroCtaContact}
+          </a>
+        </div>
+      </section>
+
+      <section className="section wrap" id="sobre-mi">
+        <h2>{t.aboutTitle}</h2>
+        <p>{t.aboutBody}</p>
+        <h3>{t.educationTitle}</h3>
+        <ul className="plain-list">
+          {t.educationItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section wrap" id="tecnologias">
+        <h2>{t.skillsTitle}</h2>
+        <div className="skill-grid">
+          {t.skillGroups.map((group) => (
+            <article className="skill-card" key={group.title}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section wrap" id="proyectos">
+        <h2>{t.projectsTitle}</h2>
+        <p>{t.projectsLead}</p>
+        <div className="project-grid">
+          {projects.map((project) => {
+            const copy = project[language]
+            return (
+              <article className="project-card" key={project.slug}>
+                <p className="kicker">{copy.course}</p>
+                <h3>{project.title}</h3>
+                <p>{copy.summary}</p>
+                <ul className="tag-list">
+                  {project.stack.slice(0, 5).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <Link className="text-link" to={`/proyectos/${project.slug}`}>
+                  {t.viewProject}
+                </Link>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="section wrap" id="contacto">
+        <h2>{t.contactTitle}</h2>
+        <p>{t.contactLead}</p>
+        <ul className="contact-list">
+          <li>
+            <span>{t.emailLabel}</span>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </li>
+          <li>
+            <span>{t.linkedinLabel}</span>
+            <a href={contact.linkedin} target="_blank" rel="noreferrer">
+              linkedin.com/in/rafael-barberi-informatica
+            </a>
+          </li>
+          <li>
+            <span>{t.githubLabel}</span>
+            <a href={contact.github} target="_blank" rel="noreferrer">
+              github.com/RafaelBarberiS
+            </a>
+          </li>
+        </ul>
+        <a className="btn" href={contact.cv} download>
+          {t.downloadCv}
+        </a>
+      </section>
+    </main>
+  )
+}
