@@ -16,6 +16,10 @@ export const ui = {
     navContact: 'Contacto',
     langLabel: 'Idioma',
     downloadCv: 'Descargar CV',
+    cvConfirmTitle: '¿Descargar el CV?',
+    cvConfirmBody: 'Se va a descargar el PDF de Rafael Barberi.',
+    cvConfirmCancel: 'Cancelar',
+    cvConfirmAccept: 'Descargar',
     heroKicker: 'Desarrollador junior',
     heroTitle: 'Rafael Alberto Barberi Salcedo',
     heroLead:
@@ -83,6 +87,10 @@ export const ui = {
     navContact: 'Contact',
     langLabel: 'Language',
     downloadCv: 'Download CV',
+    cvConfirmTitle: 'Download the CV?',
+    cvConfirmBody: 'This will download Rafael Barberi’s PDF.',
+    cvConfirmCancel: 'Cancel',
+    cvConfirmAccept: 'Download',
     heroKicker: 'Junior developer',
     heroTitle: 'Rafael Alberto Barberi Salcedo',
     heroLead:

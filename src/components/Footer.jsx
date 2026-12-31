@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { contact } from '../data/content'
 import { useLanguage } from '../i18n/useLanguage'
+import CvDownloadButton from './CvDownloadButton'
 
 const year = new Date().getFullYear()
 
@@ -30,9 +31,7 @@ export default function Footer() {
             {t.githubLabel}
             <span className="visually-hidden"> ({t.opensNewTab})</span>
           </a>
-          <a href={contact.cv} download>
-            {t.downloadCv}
-          </a>
+          <CvDownloadButton className="text-button" />
         </nav>
 
         <div className="footer-meta">

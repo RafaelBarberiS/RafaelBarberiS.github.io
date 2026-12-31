@@ -1,6 +1,14 @@
 import { Link, NavLink } from 'react-router-dom'
-import { contact } from '../data/content'
 import { useLanguage } from '../i18n/useLanguage'
+import CvDownloadButton from './CvDownloadButton'
+import { AboutIcon, ContactIcon, ProjectsIcon, SkillsIcon } from './NavIcons'
+
+const navItems = [
+  { to: '/#sobre-mi', labelKey: 'navAbout', Icon: AboutIcon },
+  { to: '/#tecnologias', labelKey: 'navSkills', Icon: SkillsIcon },
+  { to: '/#proyectos', labelKey: 'navProjects', Icon: ProjectsIcon },
+  { to: '/#contacto', labelKey: 'navContact', Icon: ContactIcon },
+]
 
 export default function Header() {
   const { language, setLanguage, t } = useLanguage()
@@ -15,10 +23,12 @@ export default function Header() {
           Rafael Barberi
         </NavLink>
         <nav className="nav" aria-label={t.navLabel}>
-          <Link to="/#sobre-mi">{t.navAbout}</Link>
-          <Link to="/#tecnologias">{t.navSkills}</Link>
-          <Link to="/#proyectos">{t.navProjects}</Link>
-          <Link to="/#contacto">{t.navContact}</Link>
+          {navItems.map(({ to, labelKey, Icon }) => (
+            <Link key={to} to={to} aria-label={t[labelKey]}>
+              <Icon />
+              <span className="nav-text">{t[labelKey]}</span>
+            </Link>
+          ))}
         </nav>
         <div className="header-actions">
           <div className="lang-toggle" role="group" aria-label={t.langLabel}>
@@ -39,9 +49,7 @@ export default function Header() {
               EN
             </button>
           </div>
-          <a className="btn btn-small" href={contact.cv} download>
-            {t.downloadCv}
-          </a>
+          <CvDownloadButton className="btn btn-small btn-cv" showIcon />
         </div>
       </div>
     </header>

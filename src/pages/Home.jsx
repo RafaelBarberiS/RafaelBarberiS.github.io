@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import CvDownloadButton from '../components/CvDownloadButton'
 import { contact, projects } from '../data/content'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useLanguage } from '../i18n/useLanguage'
@@ -99,9 +100,7 @@ export default function Home() {
             </a>
           </li>
         </ul>
-        <a className="btn" href={contact.cv} download>
-          {t.downloadCv}
-        </a>
+        <CvDownloadButton className="btn" showIcon />
       </section>
     </main>
   )

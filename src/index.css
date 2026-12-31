@@ -105,10 +105,18 @@ main:focus {
 }
 
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   color: var(--ink);
   text-decoration: none;
   font-size: 0.95rem;
   padding: 6px 0;
+}
+
+.nav a svg {
+  display: none;
 }
 
 .nav a:hover,
@@ -166,6 +174,23 @@ main:focus {
   min-height: 40px;
   padding: 7px 12px;
   font-size: 0.9rem;
+}
+
+.btn {
+  gap: 8px;
+}
+
+button.btn {
+  cursor: pointer;
+  font: inherit;
+}
+
+.btn-cv {
+  font-weight: 700;
+}
+
+.cv-label-short {
+  display: none;
 }
 
 .btn-ghost {
@@ -413,6 +438,7 @@ h3 {
 
 .footer-nav a,
 .footer-meta a,
+.footer-nav .text-button,
 .text-button {
   color: var(--ink);
   text-decoration: none;
@@ -423,6 +449,35 @@ h3 {
   cursor: pointer;
 }
 
+.cv-dialog {
+  width: min(360px, calc(100% - 32px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.cv-dialog::backdrop {
+  background: rgba(28, 33, 24, 0.45);
+}
+
+.cv-dialog h2 {
+  margin-bottom: 8px;
+}
+
+.cv-dialog p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.cv-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
 .footer-meta {
   align-items: flex-end;
   text-align: right;
@@ -430,18 +485,71 @@ h3 {
 
 @media (max-width: 800px) {
   :root {
-    --header-offset: 8.5rem;
+    --header-offset: 8.75rem;
   }
 
   .header-inner {
-    flex-wrap: wrap;
-    padding: 10px 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas:
+      "nav nav nav"
+      "brand cv lang";
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0 10px;
   }
 
   .nav {
-    order: 3;
+    grid-area: nav;
+    justify-content: space-evenly;
     width: 100%;
-    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav a {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-elev);
+    color: var(--accent);
+  }
+
+  .nav a svg {
+    display: block;
+  }
+
+  .nav-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .brand {
+    grid-area: brand;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    display: contents;
+  }
+
+  .lang-toggle {
+    grid-area: lang;
+    justify-self: end;
+  }
+
+  .btn-cv {
+    grid-area: cv;
+    justify-self: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    box-shadow: 0 8px 18px rgba(154, 67, 22, 0.28);
   }
 
   .hero {
@@ -457,6 +565,24 @@ h3 {
   .pager-next {
     align-items: flex-start;
     text-align: left;
+  }
+}
+
+@media (max-width: 379px) {
+  .brand {
+    font-size: 0.82rem;
+  }
+
+  .btn-cv {
+    padding: 8px 12px;
+  }
+
+  .btn-cv .cv-label-full {
+    display: none;
+  }
+
+  .btn-cv .cv-label-short {
+    display: inline;
   }
 }
 
