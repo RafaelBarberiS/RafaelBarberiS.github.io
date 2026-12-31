@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { contact } from '../data/content'
+import { contact, mailtoHref } from '../data/content'
 import { useLanguage } from '../i18n/useLanguage'
 import CvDownloadButton from './CvDownloadButton'
 
@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
 
         <nav className="footer-nav" aria-label={t.footerNavLabel}>
-          <a href={`mailto:${contact.email}`}>{t.emailLabel}</a>
+          <a href={mailtoHref(t.mailSubject)}>{t.emailLabel}</a>
           <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
             {t.linkedinLabel}
             <span className="visually-hidden"> ({t.opensNewTab})</span>

@@ -1,20 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
+import ProjectLinks from '../components/ProjectLinks'
 import { getProject, projects } from '../data/content'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useLanguage } from '../i18n/useLanguage'
 import NotFound from './NotFound'
-
-const linkLabels = {
-  demo: 'demoLabel',
-  admin: 'adminLabel',
-  repo: 'repoLabel',
-  repoBackend: 'repoBackendLabel',
-  swagger: 'swaggerLabel',
-}
-
-function displayHost(href) {
-  return href.replace(/^https?:\/\//, '').replace(/\/$/, '')
-}
 
 export default function ProjectDetail() {
   const { slug } = useParams()
@@ -40,11 +29,20 @@ export default function ProjectDetail() {
       <h1>{project.title}</h1>
       <p className="lead">{copy.summary}</p>
 
+      <section className="project-links-top">
+        <h2>{t.linksTitle}</h2>
+        <ProjectLinks links={project.links} />
+      </section>
+
+      <img
+        className="project-cover project-cover-detail"
+        src={project.image}
+        alt={copy.imageAlt}
+        width="1280"
+        height="800"
+      />
+
       <dl className="meta-list">
-        <div>
-          <dt>{t.courseLabel}</dt>
-          <dd>{copy.course}</dd>
-        </div>
         <div>
           <dt>{t.roleLabel}</dt>
           <dd>{copy.role}</dd>
@@ -69,21 +67,6 @@ export default function ProjectDetail() {
         <ul className="plain-list">
           {copy.tech.map((item) => (
             <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h2>{t.linksTitle}</h2>
-        <ul className="link-grid">
-          {project.links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} target="_blank" rel="noopener noreferrer">
-                <span className="link-label">{t[linkLabels[link.key]]}</span>
-                <span className="link-host">{displayHost(link.href)}</span>
-                <span className="visually-hidden"> ({t.opensNewTab})</span>
-              </a>
-            </li>
           ))}
         </ul>
       </section>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
+import CopyEmailButton from '../components/CopyEmailButton'
 import CvDownloadButton from '../components/CvDownloadButton'
-import { contact, projects } from '../data/content'
+import { contact, getProjectDemo, mailtoHref, projects } from '../data/content'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useLanguage } from '../i18n/useLanguage'
 
@@ -18,6 +19,7 @@ export default function Home() {
           <a className="btn" href="#proyectos">
             {t.heroCtaProjects}
           </a>
+          <CvDownloadButton className="btn btn-cv" showIcon />
           <a className="btn btn-ghost" href="#contacto">
             {t.heroCtaContact}
           </a>
@@ -37,13 +39,19 @@ export default function Home() {
 
       <section className="section wrap" id="tecnologias">
         <h2>{t.skillsTitle}</h2>
+        <p className="section-lead">{t.skillsLead}</p>
         <div className="skill-grid">
           {t.skillGroups.map((group) => (
             <article className="skill-card" key={group.title}>
               <h3>{group.title}</h3>
               <ul>
                 {group.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li className={item.inProjects ? 'is-used' : undefined} key={item.name}>
+                    {item.name}
+                    {item.inProjects ? (
+                      <span className="visually-hidden"> ({t.skillUsed})</span>
+                    ) : null}
+                  </li>
                 ))}
               </ul>
             </article>
@@ -57,9 +65,17 @@ export default function Home() {
         <div className="project-grid">
           {projects.map((project) => {
             const copy = project[language]
+            const demo = getProjectDemo(project)
             return (
               <article className="project-card" key={project.slug}>
-                <p className="kicker">{copy.course}</p>
+                <img
+                  className="project-cover"
+                  src={project.image}
+                  alt={copy.imageAlt}
+                  width="1280"
+                  height="800"
+                />
+                <p className="kicker">{copy.courseShort}</p>
                 <h3>{project.title}</h3>
                 <p>{copy.summary}</p>
                 <ul className="tag-list">
@@ -67,10 +83,25 @@ export default function Home() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <Link className="text-link" to={`/proyectos/${project.slug}`}>
-                  {t.viewProject}
-                  <span className="visually-hidden">: {project.title}</span>
-                </Link>
+                <div className="project-card-actions">
+                  <Link className="text-link" to={`/proyectos/${project.slug}`}>
+                    {t.viewProject}
+                    <span className="visually-hidden">: {project.title}</span>
+                  </Link>
+                  {demo ? (
+                    <a
+                      className="text-link project-demo-link"
+                      href={demo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t.viewDemo}
+                      <span className="visually-hidden">
+                        : {project.title} ({t.opensNewTab})
+                      </span>
+                    </a>
+                  ) : null}
+                </div>
               </article>
             )
           })}
@@ -83,7 +114,10 @@ export default function Home() {
         <ul className="contact-list">
           <li>
             <span>{t.emailLabel}</span>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <div className="contact-email">
+              <a href={mailtoHref(t.mailSubject)}>{contact.email}</a>
+              <CopyEmailButton />
+            </div>
           </li>
           <li>
             <span>{t.linkedinLabel}</span>

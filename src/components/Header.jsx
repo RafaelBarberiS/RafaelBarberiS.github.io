@@ -1,4 +1,5 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { useActiveSection } from '../hooks/useActiveSection'
 import { useLanguage } from '../i18n/useLanguage'
 import CvDownloadButton from './CvDownloadButton'
 import { AboutIcon, ContactIcon, ProjectsIcon, SkillsIcon } from './NavIcons'
@@ -9,16 +10,17 @@ function scrollToPageStart() {
 }
 
 const navItems = [
-  { to: '/#sobre-mi', labelKey: 'navAbout', Icon: AboutIcon },
-  { to: '/#tecnologias', labelKey: 'navSkills', Icon: SkillsIcon },
-  { to: '/#proyectos', labelKey: 'navProjects', Icon: ProjectsIcon },
-  { to: '/#contacto', labelKey: 'navContact', Icon: ContactIcon },
+  { to: '/#sobre-mi', id: 'sobre-mi', labelKey: 'navAbout', Icon: AboutIcon },
+  { to: '/#tecnologias', id: 'tecnologias', labelKey: 'navSkills', Icon: SkillsIcon },
+  { to: '/#proyectos', id: 'proyectos', labelKey: 'navProjects', Icon: ProjectsIcon },
+  { to: '/#contacto', id: 'contacto', labelKey: 'navContact', Icon: ContactIcon },
 ]
 
 export default function Header() {
   const { language, setLanguage, t } = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
+  const activeSection = useActiveSection(location.pathname === '/', location.hash)
 
   function goToStart(event) {
     event.preventDefault()
@@ -26,6 +28,22 @@ export default function Header() {
       navigate('/')
     }
     scrollToPageStart()
+  }
+
+  function renderNavLink({ to, id, labelKey, Icon }) {
+    const isActive = activeSection === id
+    return (
+      <Link
+        key={to}
+        to={to}
+        aria-label={t[labelKey]}
+        aria-current={isActive ? 'location' : undefined}
+        className={isActive ? 'is-active' : undefined}
+      >
+        <Icon />
+        <span className="nav-text">{t[labelKey]}</span>
+      </Link>
+    )
   }
 
   return (
@@ -38,19 +56,9 @@ export default function Header() {
           Rafael Barberi
         </NavLink>
         <nav className="nav" aria-label={t.navLabel}>
-          {navItems.slice(0, 2).map(({ to, labelKey, Icon }) => (
-            <Link key={to} to={to} aria-label={t[labelKey]}>
-              <Icon />
-              <span className="nav-text">{t[labelKey]}</span>
-            </Link>
-          ))}
+          {navItems.slice(0, 2).map(renderNavLink)}
           <CvDownloadButton className="nav-cv" iconOnly />
-          {navItems.slice(2).map(({ to, labelKey, Icon }) => (
-            <Link key={to} to={to} aria-label={t[labelKey]}>
-              <Icon />
-              <span className="nav-text">{t[labelKey]}</span>
-            </Link>
-          ))}
+          {navItems.slice(2).map(renderNavLink)}
         </nav>
         <div className="header-actions">
           <div className="lang-toggle" role="group" aria-label={t.langLabel}>

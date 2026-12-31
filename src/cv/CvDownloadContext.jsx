@@ -53,11 +53,12 @@ export function CvDownloadProvider({ children }) {
         ref={dialogRef}
         className="cv-dialog"
         aria-labelledby="cv-dialog-title"
+        aria-describedby="cv-dialog-body"
         onClose={closeDialog}
         onCancel={closeDialog}
       >
         <h2 id="cv-dialog-title">{t.cvConfirmTitle}</h2>
-        <p>{t.cvConfirmBody}</p>
+        <p id="cv-dialog-body">{t.cvConfirmBody}</p>
         <div className="cv-dialog-actions">
           <button type="button" className="btn btn-ghost" onClick={closeDialog}>
             {t.cvConfirmCancel}

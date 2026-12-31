@@ -2,10 +2,10 @@
   --bg: #f3efe6;
   --bg-elev: #fffdf8;
   --ink: #1c2118;
-  --muted: #5c6458;
+  --muted: #4a5246;
   --line: #d9d1c3;
   --accent: #1f4d3a;
-  --accent-2: #9a4316;
+  --accent-2: #7c3410;
   --shadow: 0 10px 30px rgba(28, 33, 24, 0.06);
   --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
@@ -125,12 +125,18 @@ main:focus {
   display: none;
 }
 
+.nav a.is-active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .nav a:hover,
 .brand:hover,
 .footer-nav a:hover,
 .footer-meta a:hover,
 .text-button:hover,
-.text-link:hover {
+.text-link:hover,
+.nav a.is-active {
   text-decoration: underline;
 }
 
@@ -239,10 +245,15 @@ h3 {
   font-size: 1.2rem;
 }
 
-.lead {
+.lead,
+.section-lead {
   max-width: 42rem;
   color: var(--muted);
   font-size: 1.08rem;
+}
+
+.section-lead {
+  margin-top: 0;
 }
 
 .hero-actions {
@@ -313,11 +324,50 @@ h3 {
   font-size: 0.85rem;
 }
 
+.skill-card li.is-used {
+  background: #dce8e1;
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .project-card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow: hidden;
+}
+
+.project-cover {
+  display: block;
+  width: calc(100% + 36px);
+  max-width: none;
+  height: auto;
+  margin: -18px -18px 4px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  background: #ece6da;
+}
+
+.project-cover-detail {
+  width: 100%;
+  margin: 20px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.project-demo-link {
+  color: var(--accent);
 }
 
 .project-card:hover,
@@ -328,15 +378,8 @@ h3 {
 }
 
 .text-link {
-  margin-top: auto;
   font-weight: 700;
   text-decoration: none;
-}
-
-.project-card .text-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
 }
 
 .contact-list span,
@@ -352,6 +395,18 @@ h3 {
 .contact-list a,
 .link-host {
   overflow-wrap: anywhere;
+}
+
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.copy-email {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .contact-cv {
@@ -378,6 +433,10 @@ h3 {
 
 .project-detail section {
   margin-top: 28px;
+}
+
+.project-links-top {
+  margin-top: 24px;
 }
 
 .meta-list {
@@ -544,6 +603,12 @@ h3 {
     color: var(--accent);
   }
 
+  .nav a.is-active {
+    border-color: var(--accent);
+    background: #dce8e1;
+    text-decoration: none;
+  }
+
   .nav a svg,
   .nav-cv svg {
     display: block;
@@ -588,6 +653,10 @@ h3 {
 
   .hero {
     padding-top: 36px;
+  }
+
+  .project-card .project-cover {
+    max-height: 180px;
   }
 
   .footer-inner,

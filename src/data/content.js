@@ -5,16 +5,23 @@ export const contact = {
   cv: '/CV_Desarrollador_Rafael_Barberi.pdf',
 }
 
+export function mailtoHref(subject) {
+  return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`
+}
+
 export const ui = {
   es: {
     skip: 'Saltar al contenido',
     homeTitle: 'Rafael Barberi · Portafolio',
+    metaDescription:
+      'Portafolio de Rafael Barberi, desarrollador junior. Proyectos universitarios con React, APIs REST y persistencia.',
     navLabel: 'Principal',
     navAbout: 'Sobre mí',
     navSkills: 'Tecnologías',
     navProjects: 'Proyectos',
     navContact: 'Contacto',
     langLabel: 'Idioma',
+    langChanged: 'Idioma cambiado a español',
     downloadCv: 'Descargar CV',
     cvConfirmTitle: '¿Descargar el CV?',
     cvConfirmBody: 'Se va a descargar el PDF de Rafael Barberi.',
@@ -38,20 +45,69 @@ export const ui = {
       'Data Analytics con Python — Talento Tech',
     ],
     skillsTitle: 'Tecnologías',
+    skillsLead: 'Las marcadas se usaron en los proyectos universitarios de esta página.',
+    skillUsed: 'usado en proyectos',
     skillGroups: [
-      { title: 'Lenguajes', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'] },
-      { title: 'Frontend', items: ['React', 'React Router', 'Vite', 'Bootstrap'] },
-      { title: 'Backend y APIs', items: ['Node.js', 'Express', 'NestJS', 'APIs REST', 'JWT'] },
-      { title: 'Persistencia', items: ['PostgreSQL', 'Sequelize', 'Prisma'] },
-      { title: 'Herramientas', items: ['Git', 'GitHub', 'Docker', 'Vercel'] },
+      {
+        title: 'Lenguajes',
+        items: [
+          { name: 'Java', inProjects: false },
+          { name: 'Python', inProjects: false },
+          { name: 'JavaScript', inProjects: true },
+          { name: 'TypeScript', inProjects: true },
+          { name: 'SQL', inProjects: true },
+          { name: 'HTML', inProjects: true },
+          { name: 'CSS', inProjects: true },
+        ],
+      },
+      {
+        title: 'Frontend',
+        items: [
+          { name: 'React', inProjects: true },
+          { name: 'React Router', inProjects: true },
+          { name: 'Vite', inProjects: true },
+          { name: 'Bootstrap', inProjects: true },
+        ],
+      },
+      {
+        title: 'Backend y APIs',
+        items: [
+          { name: 'Node.js', inProjects: true },
+          { name: 'Express', inProjects: true },
+          { name: 'NestJS', inProjects: true },
+          { name: 'APIs REST', inProjects: true },
+          { name: 'JWT', inProjects: true },
+        ],
+      },
+      {
+        title: 'Persistencia',
+        items: [
+          { name: 'PostgreSQL', inProjects: true },
+          { name: 'Sequelize', inProjects: true },
+          { name: 'Prisma', inProjects: true },
+        ],
+      },
+      {
+        title: 'Herramientas',
+        items: [
+          { name: 'Git', inProjects: true },
+          { name: 'GitHub', inProjects: true },
+          { name: 'Docker', inProjects: true },
+          { name: 'Vercel', inProjects: true },
+        ],
+      },
     ],
     projectsTitle: 'Proyectos universitarios',
     projectsLead:
       'Trabajos grupales de la UNAHUR. En cada ficha está el problema, el stack y las decisiones técnicas.',
     viewProject: 'Ver detalle',
+    viewDemo: 'Ver demo',
     contactTitle: 'Contacto',
     contactLead: 'Estoy buscando mi primera experiencia como desarrollador. Podés escribirme por email o LinkedIn.',
     emailLabel: 'Email',
+    copyEmail: 'Copiar email',
+    emailCopied: 'Email copiado',
+    mailSubject: 'Consulta desde el portafolio',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     backHome: 'Volver al inicio',
@@ -80,12 +136,15 @@ export const ui = {
   en: {
     skip: 'Skip to content',
     homeTitle: 'Rafael Barberi · Portfolio',
+    metaDescription:
+      'Portfolio of Rafael Barberi, junior developer. University projects with React, REST APIs, and persistence.',
     navLabel: 'Primary',
     navAbout: 'About',
     navSkills: 'Skills',
     navProjects: 'Projects',
     navContact: 'Contact',
     langLabel: 'Language',
+    langChanged: 'Language changed to English',
     downloadCv: 'Download CV',
     cvConfirmTitle: 'Download the CV?',
     cvConfirmBody: 'This will download Rafael Barberi’s PDF.',
@@ -109,20 +168,69 @@ export const ui = {
       'Data Analytics with Python — Talento Tech',
     ],
     skillsTitle: 'Skills',
+    skillsLead: 'Marked items were used in the university projects on this page.',
+    skillUsed: 'used in projects',
     skillGroups: [
-      { title: 'Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'] },
-      { title: 'Frontend', items: ['React', 'React Router', 'Vite', 'Bootstrap'] },
-      { title: 'Backend and APIs', items: ['Node.js', 'Express', 'NestJS', 'REST APIs', 'JWT'] },
-      { title: 'Persistence', items: ['PostgreSQL', 'Sequelize', 'Prisma'] },
-      { title: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Vercel'] },
+      {
+        title: 'Languages',
+        items: [
+          { name: 'Java', inProjects: false },
+          { name: 'Python', inProjects: false },
+          { name: 'JavaScript', inProjects: true },
+          { name: 'TypeScript', inProjects: true },
+          { name: 'SQL', inProjects: true },
+          { name: 'HTML', inProjects: true },
+          { name: 'CSS', inProjects: true },
+        ],
+      },
+      {
+        title: 'Frontend',
+        items: [
+          { name: 'React', inProjects: true },
+          { name: 'React Router', inProjects: true },
+          { name: 'Vite', inProjects: true },
+          { name: 'Bootstrap', inProjects: true },
+        ],
+      },
+      {
+        title: 'Backend and APIs',
+        items: [
+          { name: 'Node.js', inProjects: true },
+          { name: 'Express', inProjects: true },
+          { name: 'NestJS', inProjects: true },
+          { name: 'REST APIs', inProjects: true },
+          { name: 'JWT', inProjects: true },
+        ],
+      },
+      {
+        title: 'Persistence',
+        items: [
+          { name: 'PostgreSQL', inProjects: true },
+          { name: 'Sequelize', inProjects: true },
+          { name: 'Prisma', inProjects: true },
+        ],
+      },
+      {
+        title: 'Tools',
+        items: [
+          { name: 'Git', inProjects: true },
+          { name: 'GitHub', inProjects: true },
+          { name: 'Docker', inProjects: true },
+          { name: 'Vercel', inProjects: true },
+        ],
+      },
     ],
     projectsTitle: 'University projects',
     projectsLead:
       'UNAHUR group work. Each project page covers the problem, the stack, and the technical decisions.',
     viewProject: 'View details',
+    viewDemo: 'View demo',
     contactTitle: 'Contact',
     contactLead: 'I am looking for my first developer role. You can reach me by email or LinkedIn.',
     emailLabel: 'Email',
+    copyEmail: 'Copy email',
+    emailCopied: 'Email copied',
+    mailSubject: 'Inquiry from the portfolio',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     backHome: 'Back to home',
@@ -154,6 +262,7 @@ export const projects = [
   {
     slug: 'coronados-tech',
     title: 'Coronados Tech-Hardware',
+    image: '/projects/coronados-tech.png',
     stack: ['React', 'React Router', 'Vite', 'Bootstrap', 'Context API', 'localStorage'],
     links: [
       { key: 'demo', href: 'https://coronados.vercel.app/' },
@@ -161,7 +270,9 @@ export const projects = [
     ],
     es: {
       course: 'Construcción de Interfaces de Usuario',
-      role: 'Desarrollo fullstack en equipo: interfaces, estado global y flujo de compra',
+      courseShort: 'Interfaces de Usuario',
+      role: 'Trabajo grupal fullstack: interfaces de catálogo y checkout, estado global del carrito y persistencia en el navegador.',
+      imageAlt: 'Pantalla de inicio de Coronados Tech-Hardware con el catálogo de hardware',
       summary:
         'SPA de una tienda de hardware de PC. El usuario explora el catálogo, filtra productos, arma un carrito y completa una compra simulada.',
       features: [
@@ -180,7 +291,9 @@ export const projects = [
     },
     en: {
       course: 'User Interface Construction',
-      role: 'Full-stack team development: UI, global state, and checkout flow',
+      courseShort: 'User Interfaces',
+      role: 'Group full-stack work: catalog and checkout UI, cart global state, and browser persistence.',
+      imageAlt: 'Coronados Tech-Hardware home screen with the hardware catalog',
       summary:
         'SPA for a PC hardware store. Users browse the catalog, filter products, build a cart, and complete a simulated purchase.',
       features: [
@@ -201,6 +314,7 @@ export const projects = [
   {
     slug: 'anti-social-net',
     title: 'UnaHur Anti-Social Net',
+    image: '/projects/anti-social-net.png',
     stack: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'Sequelize', 'PostgreSQL', 'JWT', 'Swagger'],
     links: [
       { key: 'demo', href: 'https://red-anti-social.vercel.app/' },
@@ -210,7 +324,9 @@ export const projects = [
     ],
     es: {
       course: 'Construcción de Interfaces de Usuario y Estrategia de Persistencia',
-      role: 'Desarrollo fullstack en equipo: frontend tipado, API REST y modelo relacional',
+      courseShort: 'Interfaces y persistencia',
+      role: 'Trabajo grupal fullstack: frontend tipado, API REST con JWT y modelo relacional en PostgreSQL.',
+      imageAlt: 'Feed de UnaHur Anti-Social Net con buscador y publicaciones',
       summary:
         'Red social universitaria con feed, perfiles y publicaciones. El frontend consume una API propia con autenticación JWT y base PostgreSQL.',
       features: [
@@ -229,7 +345,9 @@ export const projects = [
     },
     en: {
       course: 'User Interface Construction and Persistence Strategy',
-      role: 'Full-stack team development: typed frontend, REST API, and relational model',
+      courseShort: 'UI and persistence',
+      role: 'Group full-stack work: typed frontend, REST API with JWT, and a relational PostgreSQL model.',
+      imageAlt: 'UnaHur Anti-Social Net feed with search and posts',
       summary:
         'University social network with feed, profiles, and posts. The frontend consumes a custom API with JWT authentication and a PostgreSQL database.',
       features: [
@@ -250,6 +368,7 @@ export const projects = [
   {
     slug: 'mordi',
     title: 'Mordi · Pedidos de delivery',
+    image: '/projects/mordi.png',
     stack: ['React', 'Vite', 'NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'Docker', 'JWT'],
     links: [
       { key: 'demo', href: 'https://mordi-web.vercel.app/' },
@@ -258,7 +377,9 @@ export const projects = [
     ],
     es: {
       course: 'Desarrollo de Aplicaciones, 2C 2026',
-      role: 'Desarrollo fullstack en equipo: cliente, panel admin y API',
+      courseShort: 'Desarrollo de Aplicaciones',
+      role: 'Trabajo grupal fullstack: web de clientes, panel de administración y API NestJS sobre PostgreSQL.',
+      imageAlt: 'Catálogo de productos de Mordi, la app de pedidos',
       summary:
         'App de pedidos para una cadena de comida rápida. Hay una web para clientes, un panel de administración y una API NestJS sobre PostgreSQL.',
       features: [
@@ -277,7 +398,9 @@ export const projects = [
     },
     en: {
       course: 'Application Development, 2nd term 2026',
-      role: 'Full-stack team development: customer app, admin panel, and API',
+      courseShort: 'Application Development',
+      role: 'Group full-stack work: customer website, admin panel, and a NestJS API on PostgreSQL.',
+      imageAlt: 'Mordi product catalog for the ordering app',
       summary:
         'Ordering app for a fast-food chain. It includes a customer website, an admin panel, and a NestJS API on PostgreSQL.',
       features: [
@@ -299,4 +422,8 @@ export const projects = [
 
 export function getProject(slug) {
   return projects.find((project) => project.slug === slug)
+}
+
+export function getProjectDemo(project) {
+  return project.links.find((link) => link.key === 'demo')
 }
