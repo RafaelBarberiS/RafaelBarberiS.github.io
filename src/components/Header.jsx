@@ -1,7 +1,12 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../i18n/useLanguage'
 import CvDownloadButton from './CvDownloadButton'
 import { AboutIcon, ContactIcon, ProjectsIcon, SkillsIcon } from './NavIcons'
+
+function scrollToPageStart() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+}
 
 const navItems = [
   { to: '/#sobre-mi', labelKey: 'navAbout', Icon: AboutIcon },
@@ -12,6 +17,16 @@ const navItems = [
 
 export default function Header() {
   const { language, setLanguage, t } = useLanguage()
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  function goToStart(event) {
+    event.preventDefault()
+    if (location.pathname !== '/' || location.hash) {
+      navigate('/')
+    }
+    scrollToPageStart()
+  }
 
   return (
     <header className="site-header">
@@ -19,11 +34,18 @@ export default function Header() {
         {t.skip}
       </a>
       <div className="wrap header-inner">
-        <NavLink className="brand" to="/">
+        <NavLink className="brand" to="/" onClick={goToStart}>
           Rafael Barberi
         </NavLink>
         <nav className="nav" aria-label={t.navLabel}>
-          {navItems.map(({ to, labelKey, Icon }) => (
+          {navItems.slice(0, 2).map(({ to, labelKey, Icon }) => (
+            <Link key={to} to={to} aria-label={t[labelKey]}>
+              <Icon />
+              <span className="nav-text">{t[labelKey]}</span>
+            </Link>
+          ))}
+          <CvDownloadButton className="nav-cv" iconOnly />
+          {navItems.slice(2).map(({ to, labelKey, Icon }) => (
             <Link key={to} to={to} aria-label={t[labelKey]}>
               <Icon />
               <span className="nav-text">{t[labelKey]}</span>

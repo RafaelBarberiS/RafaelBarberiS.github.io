@@ -58,3 +58,13 @@ export function DownloadIcon() {
     </svg>
   )
 }
+
+export function CvDownloadIcon() {
+  return (
+    <svg {...iconProps} width="24" height="24" strokeWidth="2">
+      <path d="M12 3.5v10" />
+      <path d="m7.8 10.2 4.2 4.2 4.2-4.2" />
+      <path d="M5 17.2v1.6A1.7 1.7 0 0 0 6.7 20.5h10.6A1.7 1.7 0 0 0 19 18.8v-1.6" />
+    </svg>
+  )
+}
