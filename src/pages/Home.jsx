@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import ContactChat from '../components/ContactChat'
 import CopyEmailButton from '../components/CopyEmailButton'
 import CvDownloadButton from '../components/CvDownloadButton'
 import { contact, getProjectDemo, mailtoHref, projects } from '../data/content'
@@ -11,7 +12,7 @@ export default function Home() {
 
   return (
     <main id="contenido" tabIndex={-1}>
-      <section className="hero wrap">
+      <section className="hero wrap reveal">
         <p className="kicker">{t.heroKicker}</p>
         <h1>{t.heroTitle}</h1>
         <p className="lead">{t.heroLead}</p>
@@ -26,7 +27,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap" id="sobre-mi">
+      <section className="section wrap reveal" id="sobre-mi">
         <h2>{t.aboutTitle}</h2>
         <p>{t.aboutBody}</p>
         <h3>{t.educationTitle}</h3>
@@ -37,7 +38,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="section wrap" id="tecnologias">
+      <section className="section wrap reveal" id="tecnologias">
         <h2>{t.skillsTitle}</h2>
         <p className="section-lead">{t.skillsLead}</p>
         <div className="skill-grid">
@@ -54,7 +55,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap" id="proyectos">
+      <section className="section wrap reveal" id="proyectos">
         <h2>{t.projectsTitle}</h2>
         <p>{t.projectsLead}</p>
         <div className="project-grid">
@@ -103,7 +104,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section wrap" id="contacto">
+      <section className="section wrap reveal" id="contacto">
         <h2>{t.contactTitle}</h2>
         <p>{t.contactLead}</p>
         <ul className="contact-list">
@@ -131,6 +132,7 @@ export default function Home() {
         </ul>
         <CvDownloadButton className="btn contact-cv" showIcon />
       </section>
+      <ContactChat />
     </main>
   )
 }

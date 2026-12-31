@@ -6,11 +6,50 @@
   --line: #d9d1c3;
   --accent: #1f4d3a;
   --accent-2: #7c3410;
+  --on-accent: #fff;
+  --on-accent-2: #fff;
+  --header-bg: rgba(243, 239, 230, 0.92);
+  --header-bg-solid: rgba(243, 239, 230, 0.98);
+  --nav-bg: rgba(243, 239, 230, 0.96);
+  --chip-bg: #ece6da;
+  --skill-chip-bg: #dce8e1;
+  --skill-chip-fg: #1f4d3a;
+  --nav-active-bg: #dce8e1;
+  --skip-bg: #fff;
+  --backdrop: rgba(28, 33, 24, 0.45);
+  --cv-glow: 0 8px 18px rgba(154, 67, 22, 0.28);
   --shadow: 0 10px 30px rgba(28, 33, 24, 0.06);
+  --shadow-hover: 0 18px 36px rgba(28, 33, 24, 0.14);
   --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
   --header-offset: 4.5rem;
   --bottom-nav-offset: 0px;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #141810;
+  --bg-elev: #1d2418;
+  --ink: #f2eee4;
+  --muted: #c5cbb8;
+  --line: #3c4636;
+  --accent: #9dccb0;
+  --accent-2: #e3a27c;
+  --on-accent: #102016;
+  --on-accent-2: #2a160c;
+  --header-bg: rgba(20, 24, 16, 0.92);
+  --header-bg-solid: rgba(20, 24, 16, 0.98);
+  --nav-bg: rgba(20, 24, 16, 0.96);
+  --chip-bg: #2a3226;
+  --skill-chip-bg: #24382c;
+  --skill-chip-fg: #d5efe0;
+  --nav-active-bg: #24382c;
+  --skip-bg: #1d2418;
+  --backdrop: rgba(0, 0, 0, 0.62);
+  --cv-glow: 0 8px 18px rgba(227, 162, 124, 0.22);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 18px 36px rgba(0, 0, 0, 0.38);
+  color-scheme: dark;
 }
 
 * {
@@ -73,7 +112,8 @@ main:focus {
 .skip-link:focus {
   left: 12px;
   top: 12px;
-  background: #fff;
+  background: var(--skip-bg);
+  color: var(--ink);
   padding: 8px 10px;
   z-index: 20;
 }
@@ -82,7 +122,7 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(243, 239, 230, 0.92);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(10px);
 }
@@ -146,6 +186,25 @@ main:focus {
   gap: 10px;
 }
 
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  cursor: pointer;
+}
+
 .lang-toggle {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -166,7 +225,7 @@ main:focus {
 
 .lang-toggle button.is-active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn {
@@ -175,7 +234,7 @@ main:focus {
   justify-content: center;
   min-height: 44px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   text-decoration: none;
   border-radius: 999px;
   padding: 10px 16px;
@@ -320,13 +379,13 @@ h3 {
   margin: 0 6px 6px 0;
   padding: 4px 8px;
   border-radius: 999px;
-  background: #ece6da;
+  background: var(--chip-bg);
   font-size: 0.85rem;
 }
 
 .skill-card li {
-  background: #dce8e1;
-  color: var(--accent);
+  background: var(--skill-chip-bg);
+  color: var(--skill-chip-fg);
   font-weight: 700;
 }
 
@@ -347,7 +406,7 @@ h3 {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
-  background: #ece6da;
+  background: var(--chip-bg);
 }
 
 .project-cover-detail {
@@ -518,30 +577,58 @@ h3 {
 }
 
 .cv-dialog {
-  width: min(360px, calc(100% - 32px));
+  width: min(1100px, calc(100% - 32px));
+  height: min(94vh, 980px);
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 22px;
+  padding: 18px 20px;
   background: var(--bg-elev);
   color: var(--ink);
   box-shadow: var(--shadow);
 }
 
 .cv-dialog::backdrop {
-  background: rgba(28, 33, 24, 0.45);
+  background: var(--backdrop);
 }
 
 .cv-dialog h2 {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .cv-dialog p {
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   color: var(--muted);
+}
+
+.cv-preview {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-preview-frame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.cv-preview-fallback {
+  margin: 8px 0 10px;
+  font-size: 0.92rem;
 }
 
 .cv-dialog-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
 }
@@ -563,7 +650,7 @@ h3 {
 
   .site-header {
     backdrop-filter: none;
-    background: rgba(243, 239, 230, 0.98);
+    background: var(--header-bg-solid);
   }
 
   .header-inner {
@@ -585,7 +672,7 @@ h3 {
     width: 100%;
     gap: 8px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-    background: rgba(243, 239, 230, 0.96);
+    background: var(--nav-bg);
     border-top: 1px solid var(--line);
     backdrop-filter: blur(10px);
   }
@@ -605,7 +692,7 @@ h3 {
 
   .nav a.is-active {
     border-color: var(--accent);
-    background: #dce8e1;
+    background: var(--nav-active-bg);
     text-decoration: none;
   }
 
@@ -619,9 +706,9 @@ h3 {
     min-height: 54px;
     border: 0;
     background: var(--accent-2);
-    color: #fff;
+    color: var(--on-accent-2);
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(154, 67, 22, 0.28);
+    box-shadow: var(--cv-glow);
   }
 
   .nav-text {
@@ -642,9 +729,16 @@ h3 {
     display: contents;
   }
 
-  .lang-toggle {
+  .header-tools {
     grid-area: lang;
     justify-self: end;
+  }
+
+  .cv-dialog {
+    width: calc(100% - 12px);
+    height: calc(100vh - var(--bottom-nav-offset) - 12px);
+    max-height: calc(100vh - var(--bottom-nav-offset) - 12px);
+    padding: 12px;
   }
 
   .header-actions .btn-cv {
@@ -677,8 +771,339 @@ h3 {
   }
 }
 
+body,
+.site-header,
+.nav,
+.skill-card,
+.project-card,
+.link-grid a,
+.project-pager a,
+.btn,
+.theme-toggle,
+.lang-toggle,
+.cv-dialog {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.reveal .skill-card,
+.reveal .project-card {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal.is-visible .skill-card,
+.reveal.is-visible .project-card {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.reveal.is-visible .skill-card:nth-child(1),
+.reveal.is-visible .project-card:nth-child(1) {
+  transition-delay: 0.06s;
+}
+
+.reveal.is-visible .skill-card:nth-child(2),
+.reveal.is-visible .project-card:nth-child(2) {
+  transition-delay: 0.14s;
+}
+
+.reveal.is-visible .skill-card:nth-child(3),
+.reveal.is-visible .project-card:nth-child(3) {
+  transition-delay: 0.22s;
+}
+
+.reveal.is-visible .skill-card:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+.reveal.is-visible .skill-card:nth-child(5) {
+  transition-delay: 0.38s;
+}
+
+.project-card:hover,
+.project-card:focus-within,
+.link-grid a:hover,
+.project-pager a:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.project-card,
+.link-grid a,
+.project-pager a,
+.btn {
+  transition:
+    transform 0.22s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+.skill-card li:hover,
+.tag-list li:hover {
+  transform: translateY(-3px);
+}
+
+.skill-card li,
+.tag-list li {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.chat-root {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + var(--bottom-nav-offset));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.chat-launcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-hover);
+  cursor: pointer;
+}
+
+.chat-panel {
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(520px, calc(100vh - var(--bottom-nav-offset) - 96px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow-hover);
+  animation: dialog-in 0.24s ease;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.chat-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+
+.chat-bubble-bot {
+  align-self: flex-start;
+  background: var(--skill-chip-bg);
+  color: var(--ink);
+}
+
+.chat-bubble-user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.chat-summary {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.chat-summary div + div {
+  margin-top: 8px;
+}
+
+.chat-summary dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.chat-summary dd {
+  margin: 2px 0 0;
+}
+
+.chat-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.chat-error {
+  margin: 0;
+  color: var(--accent-2);
+  font-size: 0.88rem;
+}
+
+.chat-form,
+.chat-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.chat-actions {
+  justify-content: flex-end;
+}
+
+.cv-dialog[open] {
+  display: flex;
+  animation: dialog-in 0.22s ease;
+}
+
+.cv-dialog[open]::backdrop {
+  animation: fade-in 0.22s ease;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible,
+  .reveal .skill-card,
+  .reveal .project-card,
+  .reveal.is-visible .skill-card,
+  .reveal.is-visible .project-card,
+  .project-card,
+  .link-grid a,
+  .project-pager a,
+  .skill-card li,
+  .tag-list li,
+  body,
+  .site-header,
+  .nav,
+  .skill-card,
+  .btn,
+  .theme-toggle,
+  .lang-toggle,
+  .cv-dialog,
+  .chat-panel,
+  .chat-launcher {
+    animation: none;
+    transition: none;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .reveal,
+  .reveal .skill-card,
+  .reveal .project-card {
+    opacity: 1;
+  }
+
+  .cv-dialog[open],
+  .cv-dialog[open]::backdrop {
+    animation: none;
   }
 }

@@ -3,6 +3,7 @@ import { useActiveSection } from '../hooks/useActiveSection'
 import { useLanguage } from '../i18n/useLanguage'
 import CvDownloadButton from './CvDownloadButton'
 import { AboutIcon, ContactIcon, ProjectsIcon, SkillsIcon } from './NavIcons'
+import ThemeToggle from './ThemeToggle'
 
 function scrollToPageStart() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -61,23 +62,26 @@ export default function Header() {
           {navItems.slice(2).map(renderNavLink)}
         </nav>
         <div className="header-actions">
-          <div className="lang-toggle" role="group" aria-label={t.langLabel}>
-            <button
-              type="button"
-              className={language === 'es' ? 'is-active' : ''}
-              aria-pressed={language === 'es'}
-              onClick={() => setLanguage('es')}
-            >
-              ES
-            </button>
-            <button
-              type="button"
-              className={language === 'en' ? 'is-active' : ''}
-              aria-pressed={language === 'en'}
-              onClick={() => setLanguage('en')}
-            >
-              EN
-            </button>
+          <div className="header-tools">
+            <ThemeToggle />
+            <div className="lang-toggle" role="group" aria-label={t.langLabel}>
+              <button
+                type="button"
+                className={language === 'es' ? 'is-active' : ''}
+                aria-pressed={language === 'es'}
+                onClick={() => setLanguage('es')}
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                className={language === 'en' ? 'is-active' : ''}
+                aria-pressed={language === 'en'}
+                onClick={() => setLanguage('en')}
+              >
+                EN
+              </button>
+            </div>
           </div>
           <CvDownloadButton className="btn btn-small btn-cv" showIcon />
         </div>

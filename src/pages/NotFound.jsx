@@ -7,7 +7,7 @@ export default function NotFound() {
   usePageTitle(`${t.notFoundTitle} · Rafael Barberi`)
 
   return (
-    <main id="contenido" className="wrap project-detail" tabIndex={-1}>
+    <main id="contenido" className="wrap project-detail reveal" tabIndex={-1}>
       <h1>{t.notFoundTitle}</h1>
       <p>{t.notFoundBody}</p>
       <Link className="text-link" to="/">

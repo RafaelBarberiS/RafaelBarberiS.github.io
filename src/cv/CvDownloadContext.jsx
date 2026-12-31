@@ -57,14 +57,35 @@ export function CvDownloadProvider({ children }) {
         onClose={closeDialog}
         onCancel={closeDialog}
       >
-        <h2 id="cv-dialog-title">{t.cvConfirmTitle}</h2>
-        <p id="cv-dialog-body">{t.cvConfirmBody}</p>
+        <h2 id="cv-dialog-title">{t.cvPreviewTitle}</h2>
+        <p id="cv-dialog-body">{t.cvPreviewBody}</p>
+        <div className="cv-preview">
+          {open ? (
+            <iframe className="cv-preview-frame" src={contact.cv} title={t.cvPreviewFrame} />
+          ) : null}
+          <p className="cv-preview-fallback">
+            {t.cvPreviewFallback}{' '}
+            <a href={contact.cv} target="_blank" rel="noopener noreferrer">
+              {t.cvPreviewOpen}
+              <span className="visually-hidden"> ({t.opensNewTab})</span>
+            </a>
+          </p>
+        </div>
         <div className="cv-dialog-actions">
           <button type="button" className="btn btn-ghost" onClick={closeDialog}>
-            {t.cvConfirmCancel}
+            {t.cvPreviewClose}
           </button>
+          <a
+            className="btn btn-ghost"
+            href={contact.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.cvPreviewOpen}
+            <span className="visually-hidden"> ({t.opensNewTab})</span>
+          </a>
           <button type="button" className="btn" onClick={confirmDownload}>
-            {t.cvConfirmAccept}
+            {t.cvPreviewDownload}
           </button>
         </div>
       </dialog>

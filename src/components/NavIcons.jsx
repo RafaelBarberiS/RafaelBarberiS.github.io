@@ -68,3 +68,29 @@ export function CvDownloadIcon() {
     </svg>
   )
 }
+
+export function MoonIcon() {
+  return (
+    <svg {...iconProps} width="18" height="18">
+      <path d="M16.5 13.2A6.2 6.2 0 0 1 10.8 5 6.4 6.4 0 1 0 19 14.2a6.1 6.1 0 0 1-2.5-1Z" />
+    </svg>
+  )
+}
+
+export function SunIcon() {
+  return (
+    <svg {...iconProps} width="18" height="18">
+      <circle cx="12" cy="12" r="3.4" />
+      <path d="M12 3.4v1.8M12 18.8v1.8M4.6 12H2.8M21.2 12h-1.8M6.1 6.1l1.3 1.3M16.6 16.6l1.3 1.3M17.9 6.1l-1.3 1.3M7.4 16.6l-1.3 1.3" />
+    </svg>
+  )
+}
+
+export function ChatIcon() {
+  return (
+    <svg {...iconProps} width="22" height="22">
+      <path d="M5 6.5h14v9.2a1.8 1.8 0 0 1-1.8 1.8H10l-4.2 2.6V17.5H6.8A1.8 1.8 0 0 1 5 15.7V6.5Z" />
+      <path d="M8.2 10.2h7.6M8.2 13.2h5.2" />
+    </svg>
+  )
+}

@@ -21,7 +21,7 @@ export default function ProjectDetail() {
   const copy = project[language]
 
   return (
-    <main id="contenido" className="wrap project-detail" tabIndex={-1}>
+    <main id="contenido" className="wrap project-detail reveal" tabIndex={-1}>
       <Link className="text-link" to="/#proyectos">
         {t.backToProjects}
       </Link>
