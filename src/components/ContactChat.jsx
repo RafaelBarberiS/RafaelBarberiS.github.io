@@ -11,6 +11,16 @@ function isValidEmail(value) {
   return EMAIL_PATTERN.test(value)
 }
 
+function unlockChatInput(event) {
+  event.currentTarget.readOnly = false
+}
+
+function unlockChatInputOnKey(event) {
+  const input = event.currentTarget
+  if (!input.readOnly) return
+  input.readOnly = false
+}
+
 export default function ContactChat() {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
@@ -182,17 +192,28 @@ export default function ContactChat() {
           </div>
 
           {step === 'name' || step === 'email' || step === 'message' ? (
-            <form className="chat-form" onSubmit={submitDraft}>
-              <label className="visually-hidden" htmlFor="chat-input">
+            <form className="chat-form" onSubmit={submitDraft} autoComplete="off">
+              <label className="visually-hidden" htmlFor="chat-reply">
                 {t.chatPlaceholder}
               </label>
               <input
-                id="chat-input"
+                key={step}
+                id="chat-reply"
+                name="chat-reply"
                 ref={inputRef}
+                type="text"
+                inputMode={step === 'email' ? 'email' : 'text'}
                 value={draft}
+                readOnly
+                onPointerDown={unlockChatInput}
+                onKeyDown={unlockChatInputOnKey}
+                onPaste={unlockChatInput}
                 onChange={(event) => setDraft(event.target.value)}
                 placeholder={t.chatPlaceholder}
-                autoComplete={step === 'email' ? 'email' : step === 'name' ? 'name' : 'off'}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize={step === 'name' ? 'words' : 'none'}
+                spellCheck={step === 'message'}
               />
               <button type="submit" className="btn btn-small">
                 {t.chatSend}
