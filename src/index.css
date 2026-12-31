@@ -355,6 +355,10 @@ h3 {
   overflow-wrap: anywhere;
 }
 
+.contact-cv {
+  margin-top: 22px;
+}
+
 .link-grid a,
 .project-pager a {
   display: flex;

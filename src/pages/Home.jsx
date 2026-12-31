@@ -100,7 +100,7 @@ export default function Home() {
             </a>
           </li>
         </ul>
-        <CvDownloadButton className="btn" showIcon />
+        <CvDownloadButton className="btn contact-cv" showIcon />
       </section>
     </main>
   )
