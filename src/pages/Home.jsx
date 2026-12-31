@@ -46,12 +46,7 @@ export default function Home() {
               <h3>{group.title}</h3>
               <ul>
                 {group.items.map((item) => (
-                  <li className={item.inProjects ? 'is-used' : undefined} key={item.name}>
-                    {item.name}
-                    {item.inProjects ? (
-                      <span className="visually-hidden"> ({t.skillUsed})</span>
-                    ) : null}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </article>
